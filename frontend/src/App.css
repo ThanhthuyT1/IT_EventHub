@@ -1,0 +1,580 @@
+
+/* ==============================
+   1. GLOBAL
+================================ */
+
+:root {
+  --primary: #d9915c;
+  --primary-dark: #b87543;
+  --primary-light: #ffead9;
+
+  --background: #fff8f2;
+  --white: #ffffff;
+
+  --text: #40352e;
+  --text-light: #8b8178;
+
+  --border: #ead9ca;
+  --shadow: 0 12px 35px rgba(90, 60, 35, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: var(--text);
+  background: var(--white);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ==============================
+   2. HEADER
+================================ */
+
+.app-header {
+  width: 100%;
+  min-height: 88px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-bottom: 1px solid #f1e9e2;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-logo {
+  width: 49px;
+  height: 49px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f5bd91, var(--primary));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.brand-subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==============================
+   3. BUTTONS
+================================ */
+
+.btn {
+  min-height: 46px;
+  padding: 12px 24px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  border: 1px solid var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--primary);
+  border: 1px solid #dfbd9f;
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.btn-large {
+  min-height: 55px;
+  padding: 15px 30px;
+  font-size: 16px;
+}
+
+/* ==============================
+   4. HERO SECTION
+================================ */
+
+.hero {
+  min-height: 650px;
+  padding: 80px 7%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 55px;
+  background: var(--background);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-tag {
+  width: fit-content;
+  padding: 10px 17px;
+  margin-bottom: 28px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 4vw, 61px);
+  line-height: 1.23;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text);
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero-description {
+  max-width: 590px;
+  margin-top: 25px;
+  color: var(--text-light);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.hero-note {
+  margin-top: 25px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+/* ==============================
+   5. FACULTY LOGO
+================================ */
+
+.hero-visual {
+  min-height: 420px;
+  padding: 35px;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #ffe9d6, #f4b183);
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-circle {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  top: -100px;
+  right: -80px;
+}
+
+.faculty-logo-card {
+  position: relative;
+  z-index: 1;
+
+  width: 88%;
+  min-height: 350px;
+  padding: 25px 20px;
+
+  background: var(--white);
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(115, 72, 42, 0.14);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+}
+
+.faculty-logo-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.logo-label {
+  align-self: flex-start;
+  margin-left: 12px;
+  margin-bottom: 12px;
+  padding: 8px 13px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.faculty-logo {
+  display: block;
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.faculty-logo-card h3 {
+  margin-bottom: 7px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.faculty-logo-card p {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+}
+
+.faculty-divider {
+  width: 75%;
+  height: 1px;
+  background: var(--border);
+  margin: 17px 0;
+}
+
+.faculty-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+/* ==============================
+   6. FEATURES
+================================ */
+
+.features-section {
+  padding: 85px 7%;
+  background: var(--white);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  color: var(--text);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.section-heading p {
+  margin-top: 13px;
+  color: var(--text-light);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-card {
+  padding: 30px;
+  border: 1px solid #f0e4da;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: all 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-7px);
+  border-color: #e6bd9c;
+}
+
+.feature-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.feature-card h3 {
+  margin-top: 20px;
+  margin-bottom: 12px;
+  color: var(--text);
+  font-size: 19px;
+}
+
+.feature-card p {
+  color: var(--text-light);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   7. ACCESS SECTION
+================================ */
+
+.access-section {
+  padding: 30px 7% 85px;
+  background: var(--white);
+}
+
+.access-box {
+  padding: 55px 25px;
+  border-radius: 25px;
+  background: var(--background);
+  text-align: center;
+}
+
+.access-box h2 {
+  font-size: 30px;
+  color: var(--text);
+}
+
+.access-box p {
+  max-width: 650px;
+  margin: 17px auto 25px;
+  color: var(--text-light);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==============================
+   8. FOOTER
+================================ */
+
+.app-footer {
+  padding: 25px 7%;
+  background: #fff1e6;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ==============================
+   9. RESPONSIVE TABLET
+================================ */
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero-content {
+    max-width: 750px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==============================
+   10. RESPONSIVE MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .app-header {
+    min-height: 75px;
+    padding: 12px 5%;
+  }
+
+  .brand-logo {
+    width: 42px;
+    height: 42px;
+    font-size: 23px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+  }
+
+  .brand-subtitle {
+    font-size: 10px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .header-actions .btn {
+    min-height: 38px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 6%;
+    gap: 35px;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    letter-spacing: -0.8px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+    padding: 15px;
+    border-radius: 25px;
+  }
+
+  .faculty-logo-card {
+    width: 95%;
+    min-height: 275px;
+    padding: 18px 12px;
+  }
+
+  .faculty-logo {
+    width: 145px;
+    height: 145px;
+  }
+
+  .faculty-logo-card h3 {
+    font-size: 14px;
+  }
+
+  .faculty-footer {
+    font-size: 9px;
+  }
+
+  .features-section {
+    padding: 60px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .feature-card {
+    padding: 25px;
+  }
+
+  .access-section {
+    padding: 15px 6% 60px;
+  }
+
+  .access-box {
+    padding: 40px 20px;
+  }
+
+  .access-box h2 {
+    font-size: 24px;
+  }
+
+  .app-footer {
+    padding: 22px 6%;
+    font-size: 11px;
+  }
+}
+
+/* ===== THỐNG NHẤT FONT CHỮ TOÀN TRANG ===== */
+
+.app,
+.app * {
+  font-family: 'Be Vietnam Pro', sans-serif;
+}

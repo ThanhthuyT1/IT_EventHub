@@ -1,0 +1,195 @@
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: #fff8f2;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #ffffff;
+    border: 1px solid #ead9ca;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(100, 65, 35, 0.08);
+}
+
+.login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #40352e;
+    margin-bottom: 35px;
+}
+
+.login-brand-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d9915c;
+    color: white;
+    border-radius: 14px;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.login-brand h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.login-brand p {
+    margin: 4px 0 0;
+    color: #8b8178;
+    font-size: 12px;
+}
+
+.login-heading {
+    margin-bottom: 28px;
+}
+
+.login-heading h1 {
+    margin: 0 0 10px;
+    color: #40352e;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.login-heading p {
+    margin: 0;
+    color: #8b8178;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.login-form-group {
+    margin-bottom: 21px;
+}
+
+.login-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #40352e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-form-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid #ead9ca;
+    border-radius: 10px;
+    outline: none;
+    color: #40352e;
+    background: #fffdfa;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.login-form-group input:focus {
+    border-color: #d9915c;
+    box-shadow: 0 0 0 3px rgba(217, 145, 92, 0.12);
+}
+
+.login-password-wrapper {
+    position: relative;
+}
+
+.login-password-wrapper input {
+    padding-right: 60px;
+}
+
+.login-toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #b87543;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.login-submit-btn {
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 11px;
+    background: #d9915c;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-submit-btn:hover {
+    background: #b87543;
+}
+
+.login-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.login-error {
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #fff0ed;
+    color: #c0392b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-register {
+    margin-top: 25px;
+    text-align: center;
+    color: #8b8178;
+    font-size: 14px;
+}
+
+.login-register a {
+    color: #b87543;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-back-home {
+    display: block;
+    margin-top: 22px;
+    text-align: center;
+    color: #8b8178;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.login-back-home:hover,
+.login-register a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .login-heading h1 {
+        font-size: 23px;
+    }
+}
