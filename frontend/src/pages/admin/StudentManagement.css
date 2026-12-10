@@ -1,0 +1,803 @@
+
+/* =========================================
+   STUDENT MANAGEMENT - IT EVENTHUB
+   Đồng bộ giao diện với Organizer Management
+========================================= */
+
+.student-management {
+    width: 100%;
+    color: #40352e;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* PAGE HEADING */
+.sm-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.sm-eyebrow {
+    color: #b87543;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sm-heading h2 {
+    margin: 6px 0 0;
+    color: #40352e;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.sm-heading p {
+    margin: 6px 0 0;
+    color: #96897e;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+.sm-refresh-btn,
+.sm-reset-btn {
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1px solid #ead9ca;
+    border-radius: 9px;
+    background: #fff;
+    color: #79563e;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sm-refresh-btn:hover,
+.sm-reset-btn:hover {
+    background: #fff0e5;
+    border-color: #d9915c;
+}
+
+.sm-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ALERT */
+.sm-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 16px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.sm-alert button {
+    border: none;
+    background: transparent;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.sm-alert-error {
+    background: #ffe7e5;
+    color: #c45e55;
+}
+
+.sm-alert-success {
+    background: #e5f4e8;
+    color: #4f9b64;
+}
+
+/* STATISTICS */
+.sm-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 22px;
+}
+
+.sm-stat-card {
+    min-height: 110px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #f0e3d9;
+    border-radius: 13px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.sm-stat-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.sm-stat-icon.orange {
+    background: #ffead9;
+    color: #c27c48;
+}
+
+.sm-stat-icon.green {
+    background: #e5f4e8;
+    color: #4f9b64;
+}
+
+.sm-stat-icon.red {
+    background: #ffe7e5;
+    color: #c45e55;
+}
+
+.sm-stat-card span {
+    display: block;
+    color: #8b8178;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.sm-stat-card strong {
+    display: block;
+    margin-top: 7px;
+    color: #40352e;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* FILTER AND TABLE CARD */
+.sm-filter-card {
+    padding: 22px;
+    border: 1px solid #f0e3d9;
+    border-radius: 13px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.sm-filter-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.sm-filter-title h3 {
+    margin: 0;
+    color: #40352e;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.sm-filter-title p {
+    margin: 6px 0 0;
+    color: #96897e;
+    font-size: 12px;
+}
+
+/* SEARCH AND FILTER */
+.sm-filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.sm-search-box {
+    min-height: 42px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    border: 1px solid #ead9ca;
+    border-radius: 9px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.sm-search-box:focus-within {
+    border-color: #d9915c;
+}
+
+.sm-search-box span {
+    color: #b87543;
+    font-size: 20px;
+}
+
+.sm-search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #40352e;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.sm-search-box input::placeholder {
+    color: #a99c91;
+}
+
+.sm-filter-controls select {
+    min-width: 160px;
+    min-height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ead9ca;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #66594e;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.sm-filter-controls select:focus {
+    border-color: #d9915c;
+}
+
+/* TABLE */
+.sm-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.sm-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.sm-table th {
+    padding: 13px 12px;
+    background: #fff8f2;
+    color: #827469;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.sm-table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #f2eae3;
+    color: #71665d;
+    vertical-align: middle;
+}
+
+.sm-table tbody tr:hover {
+    background: #fffaf6;
+}
+
+/* STUDENT INFORMATION */
+.sm-student-info {
+    min-width: 190px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sm-avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffead9;
+    color: #b87543;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.sm-student-info strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #40352e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sm-student-info span {
+    display: block;
+    color: #96897e;
+    font-size: 11px;
+}
+
+.sm-code {
+    color: #b87543 !important;
+    font-weight: 700;
+}
+
+/* STATUS */
+.sm-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sm-status.active {
+    background: #e5f4e8;
+    color: #4f9b64;
+}
+
+.sm-status.locked {
+    background: #ffe7e5;
+    color: #c45e55;
+}
+
+/* ACTION BUTTONS */
+.sm-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.sm-actions button,
+.sm-modal-footer button {
+    min-height: 32px;
+    padding: 7px 11px;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.sm-detail-btn {
+    background: #fff0e5;
+    color: #b87543;
+}
+
+.sm-detail-btn:hover {
+    background: #ffe4cf;
+}
+
+.sm-lock-btn {
+    background: #ffe7e5;
+    color: #c45e55;
+}
+
+.sm-lock-btn:hover {
+    background: #ffd8d4;
+}
+
+.sm-unlock-btn {
+    background: #e5f4e8;
+    color: #4f9b64;
+}
+
+.sm-unlock-btn:hover {
+    background: #d6efdc;
+}
+
+.sm-actions button:disabled,
+.sm-modal-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* LOADING / EMPTY / ERROR */
+.sm-state {
+    min-height: 250px;
+    padding: 35px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #8b8178;
+    text-align: center;
+}
+
+.sm-state > span {
+    font-size: 35px;
+}
+
+.sm-state h3 {
+    margin: 12px 0 6px;
+    color: #40352e;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.sm-state p {
+    margin: 5px 0 12px;
+    font-size: 12px;
+}
+
+.sm-state button {
+    min-height: 36px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    background: #d9915c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.sm-spinner {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 12px;
+    border: 3px solid #f2e5da;
+    border-top-color: #d9915c;
+    border-radius: 50%;
+    animation: sm-spin 0.8s linear infinite;
+}
+
+@keyframes sm-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* DETAIL MODAL */
+.sm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(40, 31, 24, 0.48);
+}
+
+.sm-modal {
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 23px;
+    border: 1px solid #f0e3d9;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 15px 45px rgba(50, 35, 20, 0.15);
+    box-sizing: border-box;
+}
+
+.sm-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0e3d9;
+}
+
+.sm-modal-header span {
+    color: #b87543;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sm-modal-header h3 {
+    margin: 6px 0 0;
+    color: #40352e;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.sm-modal-header button {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #fff0e5;
+    color: #b87543;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.sm-profile {
+    padding: 22px 0;
+    text-align: center;
+}
+
+.sm-profile-avatar {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffead9;
+    color: #b87543;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.sm-profile h3 {
+    margin: 0 0 5px;
+    color: #40352e;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.sm-profile p {
+    margin: 0 0 10px;
+    color: #96897e;
+    font-size: 12px;
+}
+
+.sm-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sm-detail-grid > div {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #f0e3d9;
+    border-radius: 9px;
+    background: #fffaf6;
+}
+
+.sm-detail-grid span {
+    display: block;
+    margin-bottom: 6px;
+    color: #96897e;
+    font-size: 11px;
+}
+
+.sm-detail-grid strong {
+    display: block;
+    color: #40352e;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.sm-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #f0e3d9;
+}
+
+.sm-close-btn {
+    background: #f3eee9;
+    color: #71665d;
+}
+
+.sm-close-btn:hover {
+    background: #eae1d9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .sm-filter-controls {
+        flex-wrap: wrap;
+    }
+
+    .sm-search-box {
+        flex-basis: 100%;
+    }
+
+    .sm-filter-controls select {
+        flex: 1;
+    }
+}
+
+@media (max-width: 700px) {
+    .sm-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sm-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sm-filter-card {
+        padding: 15px;
+    }
+
+    .sm-filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sm-search-box {
+        flex-basis: auto;
+        min-height: 42px;
+    }
+
+    .sm-filter-controls select {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .sm-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sm-modal {
+        padding: 17px;
+    }
+
+    .sm-modal-footer {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   STUDENT MANAGEMENT - REGISTRATION HISTORY
+========================================= */
+
+/* Số lượt đăng ký trong bảng */
+.sm-registration-count {
+    display: inline-flex;
+    min-width: 30px;
+    min-height: 27px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 9px;
+    border-radius: 8px;
+    background: #fff0e5;
+    color: #b87543;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Modal rộng hơn để hiển thị lịch sử */
+.sm-modal {
+    max-width: 760px;
+}
+
+/* Lịch sử đăng ký */
+.sm-history {
+    margin-top: 23px;
+    padding-top: 18px;
+    border-top: 1px solid #f0e3d9;
+}
+
+.sm-history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.sm-history-heading h4 {
+    margin: 0;
+    color: #40352e;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sm-history-heading > span {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fff0e5;
+    color: #b87543;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sm-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sm-history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 14px;
+    border: 1px solid #f0e3d9;
+    border-radius: 10px;
+    background: #fffaf6;
+}
+
+.sm-history-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sm-history-info strong {
+    color: #40352e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sm-history-info span {
+    color: #96897e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Trạng thái đăng ký */
+.sm-registration-status {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sm-registration-status.pending {
+    background: #fff2d8;
+    color: #b78328;
+}
+
+.sm-registration-status.confirmed {
+    background: #e5f4e8;
+    color: #4f9b64;
+}
+
+.sm-registration-status.cancelled {
+    background: #f0ece8;
+    color: #827469;
+}
+
+.sm-registration-status.rejected {
+    background: #ffe7e5;
+    color: #c45e55;
+}
+
+/* Chưa có lịch sử */
+.sm-history-empty {
+    padding: 22px 15px;
+    border: 1px dashed #ead9ca;
+    border-radius: 9px;
+    color: #96897e;
+    background: #fffaf6;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .sm-history-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sm-registration-status {
+        align-self: flex-start;
+    }
+
+    .sm-modal {
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+}
