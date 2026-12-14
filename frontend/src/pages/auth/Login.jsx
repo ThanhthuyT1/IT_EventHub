@@ -40,7 +40,9 @@ function Login() {
 
         // Kiểm tra dữ liệu đầu vào
         if (!formData.username.trim() || !formData.password) {
-            setErrorMessage("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.");
+            setErrorMessage(
+                "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu."
+            );
             return;
         }
 
@@ -55,26 +57,41 @@ function Login() {
 
             const { token, user } = response.data.data;
 
-            // Cập nhật trạng thái đăng nhập thông qua AuthContext
+            // Kiểm tra dữ liệu trả về
+            if (!token || !user || !user.role) {
+                throw new Error("Thông tin đăng nhập trả về không hợp lệ.");
+            }
+
+            // Cập nhật trạng thái đăng nhập
             login(token, user);
 
-            // Thông báo đăng nhập thành công
-            alert("Đăng nhập thành công!");
+            // Chuyển hướng theo vai trò
+            switch (user.role) {
+                case "ADMIN":
+                    navigate("/admin", { replace: true });
+                    break;
 
-            // Tạm thời chuyển về trang chủ
-            if (user.role === "STUDENT") {
-    navigate("/student", { replace: true });
-} else if (user.role === "ORGANIZER") {
-    navigate("/organizer", { replace: true });
-} else if (user.role === "ADMIN") {
-    navigate("/admin", { replace: true });
-}
+                case "ORGANIZER":
+                    navigate("/organizer", { replace: true });
+                    break;
+
+                case "STUDENT":
+                    navigate("/student", { replace: true });
+                    break;
+
+                default:
+                    setErrorMessage(
+                        "Vai trò tài khoản không hợp lệ. Vui lòng liên hệ quản trị viên."
+                    );
+                    break;
+            }
 
         } catch (error) {
             console.error("Lỗi đăng nhập:", error);
 
             setErrorMessage(
                 error.response?.data?.message ||
+                error.message ||
                 "Không thể kết nối máy chủ. Vui lòng thử lại."
             );
         } finally {
@@ -90,16 +107,23 @@ function Login() {
             <div className="login-card">
 
                 {/* LOGO VÀ THƯƠNG HIỆU */}
-                <Link to="/" className="login-brand">
+                <div className="login-brand">
+                    {/* LOGO KHOA CNS */}
                     <div className="login-brand-logo">
-                        E
+                        <img
+                            src="/logo-khoa-cntt.png"
+                            alt="Logo Khoa Công nghệ thông tin - EPU"
+                        />
                     </div>
 
+                    {/* TÊN HỆ THỐNG */}
                     <div>
                         <h2>IT EventHub</h2>
                         <p>Electric Power University</p>
                     </div>
-                </Link>
+                </div>
+
+
 
                 {/* TIÊU ĐỀ */}
                 <div className="login-heading">
@@ -181,12 +205,6 @@ function Login() {
                     </button>
 
                 </form>
-
-                {/* ĐĂNG KÝ */}
-                <div className="login-register">
-                    Chưa có tài khoản?
-                    <Link to="/register"> Đăng ký ngay</Link>
-                </div>
 
                 {/* QUAY LẠI TRANG CHỦ */}
                 <Link to="/" className="login-back-home">

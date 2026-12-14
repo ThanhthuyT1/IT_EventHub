@@ -1,60 +1,105 @@
 
+/* ======================================
+   LOGIN PAGE
+====================================== */
+
 .login-page {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 30px 20px;
-    background: #fff8f2;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(239, 180, 132, 0.22), transparent 28%),
+        radial-gradient(circle at 90% 85%, rgba(217, 145, 92, 0.16), transparent 30%),
+        #fff8f2;
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
+/* ======================================
+   LOGIN CARD
+====================================== */
+
 .login-card {
     width: 100%;
-    max-width: 460px;
-    padding: 40px;
+    max-width: 470px;
+    padding: 42px 44px;
+    box-sizing: border-box;
     background: #ffffff;
-    border: 1px solid #ead9ca;
-    border-radius: 22px;
-    box-shadow: 0 12px 40px rgba(100, 65, 35, 0.08);
+    border: 1px solid rgba(234, 217, 202, 0.9);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(100, 65, 35, 0.10);
 }
+
+/* ======================================
+   BRAND - LOGO KHOA CNS
+====================================== */
 
 .login-brand {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
+    text-align: center;
     text-decoration: none;
     color: #40352e;
-    margin-bottom: 35px;
+    margin-bottom: 32px;
 }
 
+/* Khung logo hình tròn */
 .login-brand-logo {
-    width: 48px;
-    height: 48px;
+    width: 110px;
+    height: 110px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #d9915c;
-    color: white;
-    border-radius: 14px;
-    font-size: 25px;
-    font-weight: 800;
+    margin-bottom: 17px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 2px solid #f0d8c3;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(184, 117, 67, 0.12);
+    transition: all 0.25s ease;
 }
 
+.login-brand-logo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(184, 117, 67, 0.2);
+}
+
+/* Ảnh logo */
+.login-brand-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+/* Tên hệ thống */
 .login-brand h2 {
     margin: 0;
-    font-size: 19px;
+    color: #49352a;
+    font-size: 25px;
     font-weight: 800;
+    letter-spacing: -0.5px;
 }
 
 .login-brand p {
-    margin: 4px 0 0;
-    color: #8b8178;
+    margin: 7px 0 0;
+    color: #9b887a;
     font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
 }
 
+/* ======================================
+   HEADING
+====================================== */
+
 .login-heading {
-    margin-bottom: 28px;
+    margin-bottom: 29px;
+    text-align: center;
 }
 
 .login-heading h1 {
@@ -62,14 +107,19 @@
     color: #40352e;
     font-size: 27px;
     font-weight: 800;
+    letter-spacing: -0.6px;
 }
 
 .login-heading p {
     margin: 0;
-    color: #8b8178;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #92847a;
+    font-size: 13px;
+    line-height: 1.7;
 }
+
+/* ======================================
+   FORM
+====================================== */
 
 .login-form-group {
     margin-bottom: 21px;
@@ -78,118 +128,176 @@
 .login-form-group label {
     display: block;
     margin-bottom: 9px;
-    color: #40352e;
-    font-size: 14px;
-    font-weight: 600;
+    color: #514237;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .login-form-group input {
     width: 100%;
-    height: 48px;
-    padding: 0 14px;
-    border: 1px solid #ead9ca;
-    border-radius: 10px;
+    height: 51px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    border: 1px solid #eaded3;
+    border-radius: 12px;
     outline: none;
     color: #40352e;
     background: #fffdfa;
     font-family: inherit;
-    font-size: 14px;
-    box-sizing: border-box;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.login-form-group input::placeholder {
+    color: #b5aaa1;
+}
+
+.login-form-group input:hover {
+    border-color: #d9b99f;
 }
 
 .login-form-group input:focus {
     border-color: #d9915c;
-    box-shadow: 0 0 0 3px rgba(217, 145, 92, 0.12);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(217, 145, 92, 0.12);
 }
+
+/* ======================================
+   PASSWORD
+====================================== */
 
 .login-password-wrapper {
     position: relative;
 }
 
 .login-password-wrapper input {
-    padding-right: 60px;
+    padding-right: 65px;
 }
 
 .login-toggle-password {
     position: absolute;
-    right: 12px;
+    right: 13px;
     top: 50%;
     transform: translateY(-50%);
+    padding: 5px;
     border: none;
-    background: none;
+    background: transparent;
     color: #b87543;
     cursor: pointer;
     font-family: inherit;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
 }
+
+.login-toggle-password:hover {
+    color: #8e512b;
+}
+
+/* ======================================
+   LOGIN BUTTON
+====================================== */
 
 .login-submit-btn {
     width: 100%;
-    height: 50px;
-    margin-top: 8px;
+    height: 52px;
+    margin-top: 9px;
     border: none;
-    border-radius: 11px;
-    background: #d9915c;
-    color: white;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e2a16e, #cf8046);
+    color: #ffffff;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
+    letter-spacing: 0.3px;
     cursor: pointer;
-    transition: background 0.2s;
+    box-shadow: 0 7px 18px rgba(207, 128, 70, 0.22);
+    transition: all 0.25s ease;
 }
 
 .login-submit-btn:hover {
-    background: #b87543;
+    background: linear-gradient(135deg, #d9915c, #b87543);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(184, 117, 67, 0.28);
+}
+
+.login-submit-btn:active {
+    transform: translateY(0);
 }
 
 .login-submit-btn:disabled {
     opacity: 0.65;
     cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
+
+/* ======================================
+   ERROR MESSAGE
+====================================== */
 
 .login-error {
     padding: 12px 14px;
     margin-bottom: 20px;
-    border-radius: 9px;
-    background: #fff0ed;
-    color: #c0392b;
-    font-size: 13px;
-    line-height: 1.5;
+    border: 1px solid #f3d0c9;
+    border-radius: 11px;
+    background: #fff3f0;
+    color: #bd4436;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-.login-register {
-    margin-top: 25px;
-    text-align: center;
-    color: #8b8178;
-    font-size: 14px;
-}
-
-.login-register a {
-    color: #b87543;
-    font-weight: 700;
-    text-decoration: none;
-}
+/* ======================================
+   FOOTER
+====================================== */
 
 .login-back-home {
     display: block;
-    margin-top: 22px;
+    margin-top: 25px;
     text-align: center;
-    color: #8b8178;
-    font-size: 13px;
+    color: #a18f82;
+    font-size: 12px;
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-.login-back-home:hover,
-.login-register a:hover {
-    text-decoration: underline;
+.login-back-home:hover {
+    color: #b87543;
 }
+
+/* ======================================
+   RESPONSIVE - TABLET & MOBILE
+====================================== */
 
 @media (max-width: 500px) {
+    .login-page {
+        padding: 22px 15px;
+    }
+
     .login-card {
-        padding: 28px 22px;
+        padding: 32px 23px;
+        border-radius: 20px;
+    }
+
+    .login-brand-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .login-brand h2 {
+        font-size: 23px;
     }
 
     .login-heading h1 {
         font-size: 23px;
+    }
+
+    .login-heading p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .login-card {
+        padding: 28px 18px;
     }
 }

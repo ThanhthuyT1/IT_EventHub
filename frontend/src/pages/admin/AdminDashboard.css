@@ -588,3 +588,23 @@
         font-size: 32px;
     }
 }
+
+
+/* Các thẻ tiện ích trên Dashboard có thể nhấn để chuyển đến chức năng tương ứng. */
+.admin-stat-card-clickable {
+    width: 100%;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.admin-stat-card-clickable:hover {
+    transform: translateY(-2px);
+    border-color: #e6bd9d;
+    box-shadow: 0 6px 18px rgba(120, 75, 35, .09);
+}
+.admin-stat-card-clickable:focus-visible {
+    outline: 3px solid rgba(217, 119, 50, .35);
+    outline-offset: 3px;
+}
