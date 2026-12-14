@@ -1,0 +1,98 @@
+.student-content-card { padding:22px; border:1px solid #f0e3d9; border-radius:15px; background:#fff; }
+.student-stat-clickable { width:100%; font-family:inherit; text-align:left; cursor:pointer; transition:.2s; }
+.student-stat-clickable:hover { transform:translateY(-2px); border-color:#e6b58f; box-shadow:0 7px 18px rgba(100,65,35,.07); }
+.student-empty-inline { padding:45px 15px; color:#96897e; text-align:center; }
+.student-table-wrap { overflow-x:auto; }
+.student-table { width:100%; border-collapse:collapse; font-size:12px; }
+.student-table th,.student-table td { padding:13px 12px; border-bottom:1px solid #f0e6dd; text-align:left; white-space:nowrap; }
+.student-table th { color:#8b8178; background:#fffaf6; }
+.student-primary-button,.student-secondary-button { border:0; border-radius:9px; padding:11px 17px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.student-primary-button { background:#e8b184; color:#fff; }
+.student-primary-button:disabled { opacity:.6; cursor:not-allowed; }
+.student-secondary-button { border:1px solid #ead9ca; color:#9b6a45; background:#fff; }
+.student-alert { padding:12px 14px; margin:12px 0; border-radius:9px; font-size:12px; }
+.student-alert.success { color:#28784b; background:#edf8f0; }
+.student-alert.error { color:#a33d35; background:#fff0ee; }
+.student-alert.warning { color:#8b5a18; background:#fff6e5; }
+.student-nav-group { width:100%; }
+.student-nav-label-text { flex:1; }
+.student-nav-chevron { margin-left:auto; color:#a98c76; }
+.student-subnav { display:flex; flex-direction:column; gap:3px; padding:4px 0 8px 35px; }
+.student-subnav-item { width:100%; padding:9px 10px; border:0; border-radius:8px; background:transparent; color:#81746a; font:inherit; font-size:11px; text-align:left; cursor:pointer; }
+.student-subnav-item:hover,.student-subnav-item.active { color:#b87543; background:#fff4eb; }
+.student-coming-soon { display:inline-block; margin-top:14px; padding:6px 12px; border-radius:20px; color:#a66b3e; background:#fff0e4; font-size:11px; font-weight:700; }
+.student-modal-backdrop { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(40,30,23,.48); }
+.student-password-modal { width:min(100%,480px); padding:28px; border-radius:16px; background:#fff; box-shadow:0 18px 60px rgba(0,0,0,.18); }
+.student-password-modal h2 { margin:0 0 8px; color:#40352e; font-size:20px; }
+.student-password-modal p { margin:0 0 18px; color:#8b8178; font-size:13px; line-height:1.6; }
+.student-password-modal form { display:flex; flex-direction:column; gap:14px; }
+.student-password-modal .student-primary-button { margin-top:5px; }
+@media(max-width:700px) {
+ .student-subnav { padding-left:8px; }
+}
+
+
+@media(max-width:520px) {
+}
+
+
+/* QUAN LY SU KIEN - SINH VIEN */
+.student-event-list-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; }
+.student-event-list-heading h3 { margin:0 0 6px; color:#40352e; font-size:17px; }
+.student-event-list-heading p { margin:0; color:#96897e; font-size:12px; }
+.student-event-filters { display:grid; grid-template-columns:minmax(180px,2fr) minmax(150px,1fr) repeat(2,minmax(130px,1fr)) auto auto; gap:10px; align-items:end; margin:18px 0 22px; }
+.student-event-filters input,.student-event-filters select { width:100%; min-height:42px; box-sizing:border-box; padding:9px 11px; border:1px solid #e9ddd3; border-radius:9px; background:#fff; color:#40352e; font:inherit; font-size:12px; }
+.student-event-filters label { display:flex; flex-direction:column; gap:6px; color:#81746a; font-size:11px; }
+.student-event-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:17px; }
+.student-event-card { overflow:hidden; border:1px solid #f0e3d9; border-radius:13px; background:#fff; }
+.student-event-card>img,.student-event-placeholder { width:100%; height:155px; object-fit:cover; }
+.student-event-placeholder { display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#ffead9,#f7c69f); font-size:48px; }
+.student-event-card-body { padding:16px; }
+.student-event-category { display:inline-block; color:#b87543; font-size:11px; font-weight:700; }
+.student-event-card h3 { min-height:42px; margin:8px 0 12px; color:#40352e; font-size:14px; line-height:1.5; }
+.student-event-card p { margin:7px 0; color:#81746a; font-size:11px; }
+.student-event-card-actions,.student-event-actions { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-top:15px; }
+.student-event-muted { color:#9a8e84; font-size:11px; }
+.student-event-detail-card { max-width:1000px; margin:0 auto; padding:26px; border:1px solid #f0e3d9; border-radius:16px; background:#fff; }
+.student-event-banner { width:100%; max-height:330px; margin-bottom:20px; border-radius:12px; object-fit:cover; }
+.student-event-detail-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+.student-event-status { padding:6px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.student-event-status.open { color:#28784b; background:#edf8f0; }
+.student-event-status.closed { color:#9a6336; background:#fff2e6; }
+.student-event-detail-card h2 { margin:14px 0 10px; color:#40352e; font-size:23px; }
+.student-event-description { color:#75685e; font-size:13px; line-height:1.8; white-space:pre-line; }
+.student-event-info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 25px; margin-top:22px; border-top:1px solid #f0e6dd; }
+.student-event-info-grid>div { display:flex; flex-direction:column; gap:6px; padding:14px 0; border-bottom:1px solid #f0e6dd; }
+.student-event-info-grid span { color:#96897e; font-size:11px; }
+.student-event-info-grid strong { color:#40352e; font-size:12px; line-height:1.6; }
+.student-danger-button { padding:8px 12px; border:1px solid #f0c9c4; border-radius:8px; background:#fff3f1; color:#a33d35; font:inherit; font-size:11px; font-weight:700; cursor:pointer; }
+@media(max-width:1100px) { .student-event-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .student-event-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:650px) { .student-event-grid,.student-event-info-grid { grid-template-columns:1fr; } .student-event-filters { grid-template-columns:1fr; } .student-event-list-heading { align-items:flex-start; flex-direction:column; } .student-event-detail-card { padding:18px; } .student-event-detail-card h2 { font-size:19px; } }
+
+.student-event-module .student-content-card { width:100%; box-sizing:border-box; }
+.student-event-module .student-event-card-actions button { min-height:36px; }
+
+
+/* Trạng thái đăng ký của sinh viên */
+.student-registration-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.student-registration-badge.pending {
+    color: #98651f;
+    background: #fff5df;
+}
+.student-registration-badge.confirmed {
+    color: #28784b;
+    background: #edf8f0;
+}
+.student-registration-badge.cancelled,
+.student-registration-badge.rejected {
+    color: #a33d35;
+    background: #fff0ee;
+}

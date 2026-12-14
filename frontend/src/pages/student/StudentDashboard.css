@@ -1,4 +1,3 @@
-
 .student-dashboard {
     min-height: 100vh;
     display: flex;
@@ -436,75 +435,6 @@
     line-height: 1.8;
 }
 
-/* PROFILE */
-.student-profile-card {
-    max-width: 650px;
-    margin: 0 auto;
-    padding: 35px;
-    border: 1px solid #f0e3d9;
-    border-radius: 16px;
-    background: #ffffff;
-    text-align: center;
-}
-
-.profile-avatar {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #ffead9;
-    color: #b87543;
-    font-size: 30px;
-    font-weight: 800;
-}
-
-.student-profile-card h3 {
-    margin: 0 0 7px;
-    font-size: 20px;
-}
-
-.profile-role {
-    color: #b87543;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.profile-information {
-    margin-top: 25px;
-    border-top: 1px solid #f0e6dd;
-    text-align: left;
-}
-
-.profile-information div {
-    padding: 15px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    border-bottom: 1px solid #f0e6dd;
-}
-
-.profile-information span {
-    color: #8b8178;
-    font-size: 12px;
-}
-
-.profile-information strong {
-    max-width: 65%;
-    overflow-wrap: anywhere;
-    color: #40352e;
-    font-size: 12px;
-    text-align: right;
-}
-
-.profile-note {
-    margin: 20px 0 0;
-    color: #9a8e84;
-    font-size: 11px;
-}
-
 /* FOOTER */
 .student-footer {
     padding: 18px 25px;
@@ -599,4 +529,42 @@
         height: 65px;
         font-size: 32px;
     }
+}
+
+/* Student dashboard package 01 additions */
+.student-content-card { padding:22px; border:1px solid #f0e3d9; border-radius:15px; background:#fff; }
+.student-stat-clickable { width:100%; font-family:inherit; text-align:left; cursor:pointer; transition:.2s; }
+.student-stat-clickable:hover { transform:translateY(-2px); border-color:#e6b58f; box-shadow:0 7px 18px rgba(100,65,35,.07); }
+.student-empty-inline { padding:45px 15px; color:#96897e; text-align:center; }
+.student-table-wrap { overflow-x:auto; }
+.student-table { width:100%; border-collapse:collapse; font-size:12px; }
+.student-table th,.student-table td { padding:13px 12px; border-bottom:1px solid #f0e6dd; text-align:left; white-space:nowrap; }
+.student-table th { color:#8b8178; background:#fffaf6; }
+.student-primary-button,.student-secondary-button { border:0; border-radius:9px; padding:11px 17px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.student-primary-button { background:#e8b184; color:#fff; }
+.student-primary-button:disabled { opacity:.6; cursor:not-allowed; }
+.student-secondary-button { border:1px solid #ead9ca; color:#9b6a45; background:#fff; }
+.student-alert { padding:12px 14px; margin:12px 0; border-radius:9px; font-size:12px; }
+.student-alert.success { color:#28784b; background:#edf8f0; }
+.student-alert.error { color:#a33d35; background:#fff0ee; }
+.student-alert.warning { color:#8b5a18; background:#fff6e5; }
+.student-nav-group { width:100%; }
+.student-nav-label-text { flex:1; }
+.student-nav-chevron { margin-left:auto; color:#a98c76; }
+.student-subnav { display:flex; flex-direction:column; gap:3px; padding:4px 0 8px 35px; }
+.student-subnav-item { width:100%; padding:9px 10px; border:0; border-radius:8px; background:transparent; color:#81746a; font:inherit; font-size:11px; text-align:left; cursor:pointer; }
+.student-subnav-item:hover,.student-subnav-item.active { color:#b87543; background:#fff4eb; }
+.student-coming-soon { display:inline-block; margin-top:14px; padding:6px 12px; border-radius:20px; color:#a66b3e; background:#fff0e4; font-size:11px; font-weight:700; }
+.student-modal-backdrop { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(40,30,23,.48); }
+.student-password-modal { width:min(100%,480px); padding:28px; border-radius:16px; background:#fff; box-shadow:0 18px 60px rgba(0,0,0,.18); }
+.student-password-modal h2 { margin:0 0 8px; color:#40352e; font-size:20px; }
+.student-password-modal p { margin:0 0 18px; color:#8b8178; font-size:13px; line-height:1.6; }
+.student-password-modal form { display:flex; flex-direction:column; gap:14px; }
+.student-password-modal .student-primary-button { margin-top:5px; }
+@media(max-width:700px) {
+ .student-subnav { padding-left:8px; }
+}
+
+
+@media(max-width:520px) {
 }

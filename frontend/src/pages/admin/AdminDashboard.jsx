@@ -243,49 +243,29 @@ function AdminDashboard() {
                 <>
                     {/* THỐNG KÊ */}
                     <section className="admin-stats-grid">
-                        <div className="admin-stat-card">
-                            <div className="admin-stat-icon orange">
-                                🎓
-                            </div>
+                        <button type="button" className="admin-stat-card admin-stat-card-clickable"
+                            onClick={() => navigate("/admin/students")} aria-label="Mở quản lý sinh viên">
+                            <div className="admin-stat-icon orange">🎓</div>
+                            <div><span>Tổng sinh viên</span><h3>{statistics.totalStudents}</h3></div>
+                        </button>
 
-                            <div>
-                                <span>Tổng sinh viên</span>
-                                <h3>{statistics.totalStudents}</h3>
-                            </div>
-                        </div>
+                        <button type="button" className="admin-stat-card admin-stat-card-clickable"
+                            onClick={() => navigate("/admin/organizers")} aria-label="Mở quản lý Organizer">
+                            <div className="admin-stat-icon green">👥</div>
+                            <div><span>Tổng Organizer</span><h3>{statistics.totalOrganizers}</h3></div>
+                        </button>
 
-                        <div className="admin-stat-card">
-                            <div className="admin-stat-icon green">
-                                👥
-                            </div>
+                        <button type="button" className="admin-stat-card admin-stat-card-clickable"
+                            onClick={() => navigate("/admin/events")} aria-label="Mở quản lý sự kiện">
+                            <div className="admin-stat-icon purple">📅</div>
+                            <div><span>Tổng sự kiện</span><h3>{statistics.totalEvents}</h3></div>
+                        </button>
 
-                            <div>
-                                <span>Tổng Organizer</span>
-                                <h3>{statistics.totalOrganizers}</h3>
-                            </div>
-                        </div>
-
-                        <div className="admin-stat-card">
-                            <div className="admin-stat-icon purple">
-                                📅
-                            </div>
-
-                            <div>
-                                <span>Tổng sự kiện</span>
-                                <h3>{statistics.totalEvents}</h3>
-                            </div>
-                        </div>
-
-                        <div className="admin-stat-card">
-                            <div className="admin-stat-icon blue">
-                                ⏳
-                            </div>
-
-                            <div>
-                                <span>Sự kiện chờ duyệt</span>
-                                <h3>{statistics.pendingEvents}</h3>
-                            </div>
-                        </div>
+                        <button type="button" className="admin-stat-card admin-stat-card-clickable"
+                            onClick={() => navigate("/admin/events")} aria-label="Mở danh sách sự kiện chờ duyệt">
+                            <div className="admin-stat-icon blue">⏳</div>
+                            <div><span>Sự kiện chờ duyệt</span><h3>{statistics.pendingEvents}</h3></div>
+                        </button>
                     </section>
 
                     {/* SỰ KIỆN GẦN ĐÂY */}
