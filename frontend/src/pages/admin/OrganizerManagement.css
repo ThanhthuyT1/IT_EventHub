@@ -463,4 +463,33 @@
         align-items: flex-start;
         flex-direction: column;
     }
+
+/* Select tổ chức trong form Organizer */
+.org-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.org-field select:focus {
+    border-color: #e58b35;
+    box-shadow: 0 0 0 3px rgba(229, 139, 53, 0.12);
+}
+
+.org-field select.has-error {
+    border-color: #dc3545;
+}
+
+.org-field select:disabled {
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
 }

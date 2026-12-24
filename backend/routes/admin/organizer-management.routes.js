@@ -1,19 +1,25 @@
+
 const express = require("express");
 const router = express.Router();
 
 const {
     getOrganizers,
+    getOrganizations,
     createOrganizer,
     updateOrganizer,
     updateOrganizerStatus,
     deleteOrganizer
-}  = require("../../controllers/admin/organizer-management.controller");
+} = require("../../controllers/admin/organizer-management.controller");
+
 const {
     authenticateToken,
     authorizeRoles
 } = require("../../middlewares/auth.middleware");
 
 router.use(authenticateToken, authorizeRoles("ADMIN"));
+
+// Danh sách tổ chức
+router.get("/organizations", getOrganizations);
 
 // A12 - Danh sách Organizer
 router.get("/", getOrganizers);
