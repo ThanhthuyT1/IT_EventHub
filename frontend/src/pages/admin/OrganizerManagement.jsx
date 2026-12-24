@@ -9,7 +9,7 @@ const EMPTY_FORM = {
     email: "",
     phone: "",
     password: "",
-    organization_id: ""
+    organization_name: ""
 };
 
 const validateField = (name, value, isEdit) => {
@@ -40,8 +40,15 @@ const validateField = (name, value, isEdit) => {
             return "";
 
         case "phone":
-            if (text && !/^0\d{9,10}$/.test(text)) {
-                return "Số điện thoại phải gồm 10 hoặc 11 chữ số và bắt đầu bằng 0.";
+            if (text && !/^[0-9]{10,15}$/.test(text)) {
+                return "Số điện thoại phải gồm 10–15 chữ số.";
+            }
+            return "";
+
+        case "organization_name":
+            if (!text) return "Vui lòng nhập tên CLB, tổ chức.";
+            if (text.length > 150) {
+                return "Tên CLB, tổ chức không được vượt quá 150 ký tự.";
             }
             return "";
 
@@ -52,10 +59,6 @@ const validateField = (name, value, isEdit) => {
             }
             return "";
 
-        case "organization_id":
-            if (!text) return "Vui lòng chọn tổ chức.";
-            return "";
-
         default:
             return "";
     }
@@ -63,7 +66,6 @@ const validateField = (name, value, isEdit) => {
 
 function OrganizerManagement() {
     const [organizers, setOrganizers] = useState([]);
-    const [organizations, setOrganizations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [pageError, setPageError] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
@@ -109,37 +111,21 @@ function OrganizerManagement() {
         }
     };
 
-    // Lấy danh sách tổ chức
-    const fetchOrganizations = async () => {
-        try {
-            const response = await api.get(
-                "/admin/organizers/organizations",
-                authConfig()
-            );
-
-            if (response.data.success) {
-                setOrganizations(response.data.data || []);
-            }
-        } catch (error) {
-            console.error("Lỗi tải danh sách tổ chức:", error);
-            setPageError(
-                error.response?.data?.message ||
-                "Không thể tải danh sách tổ chức."
-            );
-        }
-    };
-
     useEffect(() => {
         fetchOrganizers();
-        fetchOrganizations();
     }, []);
 
+    // Tìm kiếm và lọc Organizer
     const filteredOrganizers = useMemo(() => {
         const search = keyword.trim().toLowerCase();
 
         return organizers.filter((item) => {
+            const displayName =
+                `${item.full_name || ""} ${item.organization_name || ""}`.toLowerCase();
+
             const matchesKeyword =
                 !search ||
+                displayName.includes(search) ||
                 item.full_name?.toLowerCase().includes(search) ||
                 item.username?.toLowerCase().includes(search) ||
                 item.email?.toLowerCase().includes(search) ||
@@ -154,6 +140,7 @@ function OrganizerManagement() {
         });
     }, [organizers, keyword, statusFilter]);
 
+    // Mở form thêm mới
     const openCreateForm = () => {
         setEditingOrganizer(null);
         setForm(EMPTY_FORM);
@@ -163,6 +150,7 @@ function OrganizerManagement() {
         setView("form");
     };
 
+    // Mở form chỉnh sửa
     const openEditForm = (organizer) => {
         setEditingOrganizer(organizer);
 
@@ -172,9 +160,7 @@ function OrganizerManagement() {
             email: organizer.email || "",
             phone: organizer.phone || "",
             password: "",
-            organization_id: organizer.organization_id
-                ? String(organizer.organization_id)
-                : ""
+            organization_name: organizer.organization_name || ""
         });
 
         setErrors({});
@@ -183,6 +169,7 @@ function OrganizerManagement() {
         setView("form");
     };
 
+    // Quay lại danh sách
     const backToList = () => {
         if (submitting) return;
 
@@ -193,6 +180,7 @@ function OrganizerManagement() {
         setPageError("");
     };
 
+    // Thay đổi dữ liệu form
     const handleChange = (event) => {
         const { name, value } = event.target;
 
@@ -217,6 +205,7 @@ function OrganizerManagement() {
         setPageError("");
     };
 
+    // Kiểm tra khi rời khỏi trường nhập
     const handleBlur = (event) => {
         const { name, value } = event.target;
 
@@ -230,6 +219,7 @@ function OrganizerManagement() {
         }));
     };
 
+    // Kiểm tra toàn bộ form
     const validateForm = () => {
         const newErrors = {};
 
@@ -265,7 +255,7 @@ function OrganizerManagement() {
                 username: form.username.trim(),
                 email: form.email.trim().toLowerCase(),
                 phone: form.phone.trim(),
-                organization_id: Number(form.organization_id)
+                organization_name: form.organization_name.trim()
             };
 
             if (form.password) {
@@ -320,6 +310,7 @@ function OrganizerManagement() {
         }
     };
 
+    // Khóa hoặc mở khóa tài khoản
     const handleToggleStatus = async (organizer) => {
         const nextStatus =
             organizer.status === "ACTIVE" ? "LOCKED" : "ACTIVE";
@@ -355,6 +346,7 @@ function OrganizerManagement() {
         }
     };
 
+    // Xóa Organizer
     const handleDelete = async (organizer) => {
         if (!window.confirm(
             `Bạn có chắc chắn muốn xóa tài khoản ${organizer.username}?\n` +
@@ -385,6 +377,7 @@ function OrganizerManagement() {
         }
     };
 
+    // Định dạng ngày
     const formatDate = (date) => {
         if (!date) return "Chưa cập nhật";
 
@@ -395,11 +388,14 @@ function OrganizerManagement() {
         return parsed.toLocaleString("vi-VN");
     };
 
+    // Component trường nhập liệu
     const renderField = (name, label, placeholder, options = {}) => (
         <div className="org-field" key={name}>
             <label htmlFor={`organizer-${name}`}>
                 {label}
-                {options.required && <span className="org-required"> *</span>}
+                {options.required && (
+                    <span className="org-required"> *</span>
+                )}
             </label>
 
             <input
@@ -413,12 +409,17 @@ function OrganizerManagement() {
                 maxLength={options.maxLength}
                 className={errors[name] ? "has-error" : ""}
                 autoComplete="off"
+                disabled={submitting}
             />
 
             {errors[name] ? (
-                <small className="org-field-error">{errors[name]}</small>
+                <small className="org-field-error">
+                    {errors[name]}
+                </small>
             ) : options.hint ? (
-                <small className="org-field-hint">{options.hint}</small>
+                <small className="org-field-hint">
+                    {options.hint}
+                </small>
             ) : null}
         </div>
     );
@@ -426,19 +427,27 @@ function OrganizerManagement() {
     return (
         <div className="org-content">
             {successMessage && (
-                <div className="org-alert success">{successMessage}</div>
+                <div className="org-alert success">
+                    {successMessage}
+                </div>
             )}
 
             {pageError && (
-                <div className="org-alert error">{pageError}</div>
+                <div className="org-alert error">
+                    {pageError}
+                </div>
             )}
 
             {view === "list" ? (
                 <>
                     <div className="org-heading">
                         <div>
-                            <span className="org-eyebrow">QUẢN LÝ TÀI KHOẢN</span>
+                            <span className="org-eyebrow">
+                                QUẢN LÝ TÀI KHOẢN
+                            </span>
+
                             <h2>Quản lý Organizer</h2>
+
                             <p>
                                 Theo dõi, cập nhật và quản lý tài khoản
                                 người tổ chức sự kiện.
@@ -462,14 +471,18 @@ function OrganizerManagement() {
                         <div className="org-stat">
                             <span>Đang hoạt động</span>
                             <strong>
-                                {organizers.filter(x => x.status === "ACTIVE").length}
+                                {organizers.filter(
+                                    x => x.status === "ACTIVE"
+                                ).length}
                             </strong>
                         </div>
 
                         <div className="org-stat">
                             <span>Đã khóa</span>
                             <strong>
-                                {organizers.filter(x => x.status === "LOCKED").length}
+                                {organizers.filter(
+                                    x => x.status === "LOCKED"
+                                ).length}
                             </strong>
                         </div>
                     </div>
@@ -478,7 +491,9 @@ function OrganizerManagement() {
                         <div className="org-card-heading">
                             <div>
                                 <h3>Danh sách Organizer</h3>
-                                <p>Có {filteredOrganizers.length} tài khoản phù hợp.</p>
+                                <p>
+                                    Có {filteredOrganizers.length} tài khoản phù hợp.
+                                </p>
                             </div>
 
                             <button
@@ -494,7 +509,7 @@ function OrganizerManagement() {
                             <input
                                 value={keyword}
                                 onChange={(e) => setKeyword(e.target.value)}
-                                placeholder="Tìm theo họ tên, username, email..."
+                                placeholder="Tìm theo họ tên, username, email, CLB..."
                             />
 
                             <select
@@ -508,7 +523,9 @@ function OrganizerManagement() {
                         </div>
 
                         {loading ? (
-                            <div className="org-empty">Đang tải danh sách...</div>
+                            <div className="org-empty">
+                                Đang tải danh sách...
+                            </div>
                         ) : filteredOrganizers.length === 0 ? (
                             <div className="org-empty">
                                 Không tìm thấy Organizer phù hợp.
@@ -519,11 +536,10 @@ function OrganizerManagement() {
                                     <thead>
                                         <tr>
                                             <th>STT</th>
-                                            <th>Họ và tên</th>
+                                            <th>Người phụ trách – CLB, tổ chức</th>
                                             <th>Username</th>
                                             <th>Email</th>
                                             <th>Số điện thoại</th>
-                                            <th>Tổ chức</th>
                                             <th>Ngày tạo</th>
                                             <th>Trạng thái</th>
                                             <th>Thao tác</th>
@@ -534,19 +550,30 @@ function OrganizerManagement() {
                                         {filteredOrganizers.map((item, index) => (
                                             <tr key={item.user_id}>
                                                 <td>{index + 1}</td>
-                                                <td className="org-name">{item.full_name}</td>
+
+                                                <td className="org-name">
+                                                    <strong>{item.full_name}</strong>
+                                                    <br />
+                                                    <span>
+                                                        {item.organization_name || "Chưa cập nhật CLB"}
+                                                    </span>
+                                                </td>
+
                                                 <td>{item.username}</td>
                                                 <td>{item.email}</td>
                                                 <td>{item.phone || "—"}</td>
-                                                <td>{item.organization_name || "Chưa được gán"}</td>
                                                 <td>{formatDate(item.created_at)}</td>
+
                                                 <td>
-                                                    <span className={`org-status ${item.status?.toLowerCase()}`}>
+                                                    <span
+                                                        className={`org-status ${item.status?.toLowerCase()}`}
+                                                    >
                                                         {item.status === "ACTIVE"
                                                             ? "Đang hoạt động"
                                                             : "Đã khóa"}
                                                     </span>
                                                 </td>
+
                                                 <td>
                                                     <div className="org-actions">
                                                         <button
@@ -561,7 +588,9 @@ function OrganizerManagement() {
                                                             onClick={() => handleToggleStatus(item)}
                                                             disabled={actionId === item.user_id}
                                                         >
-                                                            {item.status === "ACTIVE" ? "Khóa" : "Mở khóa"}
+                                                            {item.status === "ACTIVE"
+                                                                ? "Khóa"
+                                                                : "Mở khóa"}
                                                         </button>
 
                                                         <button
@@ -593,74 +622,73 @@ function OrganizerManagement() {
 
                     <div className="org-form-title">
                         <span className="org-eyebrow">
-                            {editingOrganizer ? "CẬP NHẬT TÀI KHOẢN" : "TẠO TÀI KHOẢN MỚI"}
+                            {editingOrganizer
+                                ? "CẬP NHẬT TÀI KHOẢN"
+                                : "TẠO TÀI KHOẢN MỚI"}
                         </span>
 
                         <h2>
-                            {editingOrganizer ? "Chỉnh sửa Organizer" : "Thêm Organizer mới"}
+                            {editingOrganizer
+                                ? "Chỉnh sửa Organizer"
+                                : "Thêm Organizer mới"}
                         </h2>
 
                         <p>Nhập thông tin tài khoản bên dưới.</p>
                     </div>
 
-                    <form className="org-form-card" onSubmit={handleSubmit} noValidate>
+                    <form
+                        className="org-form-card"
+                        onSubmit={handleSubmit}
+                        noValidate
+                    >
                         <div className="org-form-grid">
-                            {renderField("full_name", "Họ và tên", "Ví dụ: Nguyễn Văn An", {
-                                required: true,
-                                maxLength: 100
-                            })}
+                            {renderField(
+                                "full_name",
+                                "Họ và tên",
+                                "Ví dụ: Nguyễn Văn An",
+                                {
+                                    required: true,
+                                    maxLength: 100
+                                }
+                            )}
 
-                            {renderField("username", "Tên đăng nhập", "Ví dụ: organizer04", {
-                                required: true,
-                                maxLength: 50
-                            })}
+                            {renderField(
+                                "username",
+                                "Tên đăng nhập",
+                                "Ví dụ: organizer04",
+                                {
+                                    required: true,
+                                    maxLength: 50
+                                }
+                            )}
 
-                            {renderField("email", "Email", "example@email.com", {
-                                required: true,
-                                type: "email",
-                                maxLength: 100
-                            })}
+                            {renderField(
+                                "organization_name",
+                                "Tên CLB, tổ chức",
+                                "Nhập tên CLB, tổ chức",
+                                {
+                                    required: true,
+                                    maxLength: 150,
+                                    hint: "Những Organizer có cùng tên CLB sẽ được liên kết với cùng một tổ chức."
+                                }
+                            )}
 
-                            {renderField("phone", "Số điện thoại", "Nhập số điện thoại", {
-                                hint: "Không bắt buộc."
-                            })}
+                            {renderField(
+                                "email",
+                                "Email",
+                                "example@email.com",
+                                {
+                                    required: true,
+                                    type: "email",
+                                    maxLength: 100
+                                }
+                            )}
 
-                            <div className="org-field">
-                                <label htmlFor="organizer-organization_id">
-                                    Tổ chức <span className="org-required">*</span>
-                                </label>
-
-                                <select
-                                    id="organizer-organization_id"
-                                    name="organization_id"
-                                    value={form.organization_id}
-                                    onChange={handleChange}
-                                    onBlur={handleBlur}
-                                    className={errors.organization_id ? "has-error" : ""}
-                                    disabled={submitting}
-                                >
-                                    <option value="">-- Chọn tổ chức --</option>
-
-                                    {organizations.map((organization) => (
-                                        <option
-                                            key={organization.organization_id}
-                                            value={organization.organization_id}
-                                        >
-                                            {organization.organization_name}
-                                        </option>
-                                    ))}
-                                </select>
-
-                                {errors.organization_id ? (
-                                    <small className="org-field-error">
-                                        {errors.organization_id}
-                                    </small>
-                                ) : (
-                                    <small className="org-field-hint">
-                                        Mỗi tài khoản Organizer chỉ thuộc một tổ chức.
-                                    </small>
-                                )}
-                            </div>
+                            {renderField(
+                                "phone",
+                                "Số điện thoại",
+                                "Nhập số điện thoại"
+                            )}
 
                             {renderField(
                                 "password",
@@ -695,7 +723,7 @@ function OrganizerManagement() {
                             <button
                                 type="submit"
                                 className="org-btn primary"
-                                disabled={submitting || organizations.length === 0}
+                                disabled={submitting}
                             >
                                 {submitting
                                     ? "Đang lưu..."

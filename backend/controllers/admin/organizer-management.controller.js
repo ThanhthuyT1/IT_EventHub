@@ -1,4 +1,3 @@
-
 const db = require("../../config/database");
 const bcrypt = require("bcryptjs");
 
@@ -19,8 +18,7 @@ const validateOrganizer = (data, isCreate = false) => {
     const email = String(data.email || "").trim().toLowerCase();
     const phone = String(data.phone || "").trim();
     const password = data.password || "";
-
-    const organization_id = Number(data.organization_id);
+    const organization_name = String(data.organization_name || "").trim();
 
     if (!full_name) {
         return { field: "full_name", message: "Vui lòng nhập họ và tên." };
@@ -53,8 +51,18 @@ const validateOrganizer = (data, isCreate = false) => {
         return { field: "phone", message: "Số điện thoại phải gồm 10–15 chữ số." };
     }
 
-    if (!Number.isInteger(organization_id) || organization_id <= 0) {
-        return { field: "organization_id", message: "Vui lòng chọn tổ chức." };
+    if (!organization_name) {
+        return {
+            field: "organization_name",
+            message: "Vui lòng nhập tên CLB, tổ chức."
+        };
+    }
+
+    if (organization_name.length > 150) {
+        return {
+            field: "organization_name",
+            message: "Tên CLB, tổ chức tối đa 150 ký tự."
+        };
     }
 
     if (isCreate && !password) {
@@ -72,24 +80,35 @@ const validateOrganizer = (data, isCreate = false) => {
             email,
             phone: phone || null,
             password,
-            organization_id
+            organization_name
         }
     };
 };
 
-// Kiểm tra tổ chức có tồn tại
-const checkOrganization = async (connection, organizationId) => {
+// Tìm CLB theo tên; nếu chưa có thì tạo mới.
+const findOrCreateOrganization = async (connection, organizationName) => {
     const [rows] = await connection.query(
         `SELECT organization_id
          FROM organizations
-         WHERE organization_id = ?`,
-        [organizationId]
+         WHERE LOWER(TRIM(organization_name)) = LOWER(?)
+         LIMIT 1`,
+        [organizationName]
     );
 
-    return rows.length > 0;
+    if (rows.length > 0) {
+        return rows[0].organization_id;
+    }
+
+    const [result] = await connection.query(
+        `INSERT INTO organizations (organization_name)
+         VALUES (?)`,
+        [organizationName]
+    );
+
+    return result.insertId;
 };
 
-// Danh sách tổ chức dùng cho form Admin
+// Danh sách tổ chức
 const getOrganizations = async (req, res) => {
     try {
         const [organizations] = await db.query(`
@@ -143,7 +162,7 @@ const getOrganizers = async (req, res) => {
     }
 };
 
-// A13 - Tạo Organizer và gán tổ chức
+// A13 - Tạo Organizer và liên kết với CLB
 const createOrganizer = async (req, res) => {
     let connection;
 
@@ -164,21 +183,11 @@ const createOrganizer = async (req, res) => {
             email,
             phone,
             password,
-            organization_id
+            organization_name
         } = validation.data;
 
         connection = await db.getConnection();
         await connection.beginTransaction();
-
-        const organizationExists = await checkOrganization(
-            connection,
-            organization_id
-        );
-
-        if (!organizationExists) {
-            await connection.rollback();
-            return sendError(res, 404, "Tổ chức được chọn không tồn tại.");
-        }
 
         const [existing] = await connection.query(
             `SELECT username, email
@@ -189,6 +198,7 @@ const createOrganizer = async (req, res) => {
 
         if (existing.some(item => item.username === username)) {
             await connection.rollback();
+
             return res.status(409).json({
                 success: false,
                 field: "username",
@@ -198,12 +208,18 @@ const createOrganizer = async (req, res) => {
 
         if (existing.some(item => item.email?.toLowerCase() === email)) {
             await connection.rollback();
+
             return res.status(409).json({
                 success: false,
                 field: "email",
                 message: "Email đã được sử dụng."
             });
         }
+
+        const organization_id = await findOrCreateOrganization(
+            connection,
+            organization_name
+        );
 
         const password_hash = await bcrypt.hash(password, 10);
 
@@ -235,6 +251,7 @@ const createOrganizer = async (req, res) => {
                 email,
                 phone,
                 organization_id,
+                organization_name,
                 role: "ORGANIZER",
                 status: "ACTIVE"
             }
@@ -245,7 +262,11 @@ const createOrganizer = async (req, res) => {
         console.error("Lỗi tạo Organizer:", error);
 
         if (error.code === "ER_DUP_ENTRY") {
-            return sendError(res, 409, "Username, email hoặc thành viên tổ chức đã tồn tại.");
+            return sendError(
+                res,
+                409,
+                "Username, email hoặc thành viên tổ chức đã tồn tại."
+            );
         }
 
         return sendError(res, 500, "Không thể tạo tài khoản Organizer.");
@@ -254,7 +275,7 @@ const createOrganizer = async (req, res) => {
     }
 };
 
-// A14 - Cập nhật Organizer và tổ chức
+// A14 - Cập nhật Organizer và CLB
 const updateOrganizer = async (req, res) => {
     let connection;
 
@@ -281,7 +302,7 @@ const updateOrganizer = async (req, res) => {
             email,
             phone,
             password,
-            organization_id
+            organization_name
         } = validation.data;
 
         connection = await db.getConnection();
@@ -299,16 +320,6 @@ const updateOrganizer = async (req, res) => {
             return sendError(res, 404, "Không tìm thấy Organizer.");
         }
 
-        const organizationExists = await checkOrganization(
-            connection,
-            organization_id
-        );
-
-        if (!organizationExists) {
-            await connection.rollback();
-            return sendError(res, 404, "Tổ chức được chọn không tồn tại.");
-        }
-
         const [existing] = await connection.query(
             `SELECT user_id, username, email
              FROM users
@@ -318,6 +329,7 @@ const updateOrganizer = async (req, res) => {
 
         if (existing.some(item => item.username === username)) {
             await connection.rollback();
+
             return res.status(409).json({
                 success: false,
                 field: "username",
@@ -327,6 +339,7 @@ const updateOrganizer = async (req, res) => {
 
         if (existing.some(item => item.email?.toLowerCase() === email)) {
             await connection.rollback();
+
             return res.status(409).json({
                 success: false,
                 field: "email",
@@ -344,10 +357,15 @@ const updateOrganizer = async (req, res) => {
 
         const oldMembership = memberships[0];
 
-        // Nếu đổi tổ chức, kiểm tra Organizer đã tham gia tạo sự kiện chưa
+        const organization_id = await findOrCreateOrganization(
+            connection,
+            organization_name
+        );
+
+        // Không chuyển Organizer sang CLB khác nếu đã có sự kiện liên quan.
         if (
             oldMembership &&
-            Number(oldMembership.organization_id) !== organization_id
+            Number(oldMembership.organization_id) !== Number(organization_id)
         ) {
             const [createdEvents] = await connection.query(
                 `SELECT COUNT(*) AS total
@@ -368,10 +386,11 @@ const updateOrganizer = async (req, res) => {
                 Number(assignedEvents[0].total) > 0
             ) {
                 await connection.rollback();
+
                 return sendError(
                     res,
                     409,
-                    "Organizer đã có sự kiện liên quan. Không thể chuyển sang tổ chức khác."
+                    "Organizer đã có sự kiện liên quan. Không thể chuyển sang CLB khác."
                 );
             }
         }
@@ -395,7 +414,7 @@ const updateOrganizer = async (req, res) => {
             );
         }
 
-        // Mỗi Organizer chỉ thuộc một tổ chức
+        // Cập nhật liên kết Organizer với CLB.
         await connection.query(
             `DELETE FROM organization_members
              WHERE user_id = ?`,
@@ -404,7 +423,7 @@ const updateOrganizer = async (req, res) => {
 
         const memberRole =
             oldMembership &&
-            Number(oldMembership.organization_id) === organization_id
+            Number(oldMembership.organization_id) === Number(organization_id)
                 ? oldMembership.member_role
                 : "MEMBER";
 
@@ -504,7 +523,7 @@ const deleteOrganizer = async (req, res) => {
             },
             {
                 sql: "SELECT COUNT(*) AS total FROM organization_members WHERE user_id = ?",
-                message: "Organizer đang thuộc một tổ chức. Không thể xóa tài khoản này."
+                message: "Organizer đang thuộc một CLB. Không thể xóa tài khoản này."
             },
             {
                 sql: "SELECT COUNT(*) AS total FROM notifications WHERE user_id = ?",

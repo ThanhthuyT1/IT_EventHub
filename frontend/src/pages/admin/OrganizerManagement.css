@@ -203,9 +203,28 @@
     background: #fffaf6;
 }
 
+/* TÊN NGƯỜI PHỤ TRÁCH VÀ CLB */
 .org-name {
+    min-width: 200px;
     color: #40352e !important;
     font-weight: 700;
+    line-height: 1.5;
+    white-space: normal;
+}
+
+.org-name strong {
+    display: block;
+    color: #40352e;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.org-name span {
+    display: block;
+    margin-top: 4px;
+    color: #b47b50;
+    font-size: 11px;
+    font-weight: 500;
 }
 
 /* STATUS */
@@ -295,7 +314,7 @@
     color: #b64e47;
 }
 
-/* FORM SCREEN - ONLY CONTENT AREA CHANGES */
+/* FORM SCREEN */
 .org-form-screen {
     width: min(850px, 100%);
     margin: 0 auto;
@@ -348,6 +367,7 @@
     color: #d45c50;
 }
 
+/* INPUT */
 .org-field input {
     width: 100%;
     min-height: 43px;
@@ -363,9 +383,18 @@
     transition: 0.2s;
 }
 
+.org-field input::placeholder {
+    color: #a69a90;
+}
+
 .org-field input:focus {
     border-color: #d9915c;
     box-shadow: 0 0 0 3px rgba(217, 145, 92, 0.1);
+}
+
+.org-field input:disabled {
+    background: #f8f5f2;
+    cursor: not-allowed;
 }
 
 .org-field input.has-error {
@@ -377,6 +406,7 @@
     box-shadow: 0 0 0 3px rgba(215, 94, 85, 0.1);
 }
 
+/* FIELD MESSAGE */
 .org-field-error {
     display: block;
     margin-top: 7px;
@@ -390,9 +420,10 @@
     margin-top: 7px;
     color: #a09286;
     font-size: 10px;
-    line-height: 1.45;
+    line-height: 1.5;
 }
 
+/* FORM NOTE */
 .org-form-note {
     margin-top: 22px;
     padding: 12px 14px;
@@ -402,6 +433,7 @@
     font-size: 11px;
 }
 
+/* FORM ACTIONS */
 .org-form-actions {
     margin-top: 22px;
     padding-top: 18px;
@@ -464,32 +496,8 @@
         flex-direction: column;
     }
 
-/* Select tổ chức trong form Organizer */
-.org-field select {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 13px;
-    border: 1px solid #dedede;
-    border-radius: 8px;
-    background: #fff;
-    color: #333;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.org-field select:focus {
-    border-color: #e58b35;
-    box-shadow: 0 0 0 3px rgba(229, 139, 53, 0.12);
-}
-
-.org-field select.has-error {
-    border-color: #dc3545;
-}
-
-.org-field select:disabled {
-    background: #f5f5f5;
-    cursor: not-allowed;
-}
-
+    .org-form-title h2,
+    .org-heading h2 {
+        font-size: 21px;
+    }
 }
